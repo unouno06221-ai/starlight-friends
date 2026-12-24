@@ -18,7 +18,7 @@
   </noscript>
   <script type="module" crossorigin src="./assets/stars.js?v=gift6"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BYMH1bXH.css">
-<link rel="stylesheet" href="./assets/winter.css?v=1"></head>
+<link rel="stylesheet" href="./assets/winter.css?v=2"></head>
 <body class="intro-pending">
   <section id="parcel" aria-label="给鲁淑瑞的圣诞礼物">
  <div class="edge"></div>
@@ -68,7 +68,7 @@
 
   <div class="toolbar" role="toolbar" aria-label="圣诞树控制栏">
     <button id="btn-rotate" class="tool-btn icon-btn" title="暂停/继续旋转 (Space)" aria-label="暂停自动旋转">❚❚</button>
-    <button id="btn-replay" class="tool-btn icon-btn" title="重播开场动画 (I)" aria-label="重播开场动画">✦</button>
+    <button id="btn-replay" class="tool-btn icon-btn" title="重播开场动画 (I)" aria-label="重播开场动画">重播</button>
     <button id="btn-mode" class="tool-btn" title="切换圣诞树与星云散开 (X)" aria-label="切换树形或星云模式">
       <span id="mode-label">星云散开</span>
     </button>
@@ -104,7 +104,7 @@
     <button id="btn-toolbar-landscape" class="tool-btn" type="button" hidden>横屏</button>
     <button id="btn-full" class="tool-btn" type="button" title="切换全屏 (F)" aria-label="切换全屏">全屏</button>
     <button id="btn-music-next" class="tool-btn" type="button" title="切换内置圣诞曲目 (N)" aria-label="切换下一首圣诞曲目">切歌</button>
-    <button class="tool-btn" id="about">关于作品</button><button id="btn-toolbar-hide" class="tool-btn" title="隐藏控制栏 (H)" aria-label="收起设置">收起</button>
+    <button class="tool-btn" id="about">关于作品</button><button id="more-tools" class="tool-btn" type="button" aria-expanded="false">更多</button><button id="btn-toolbar-hide" class="tool-btn" title="隐藏控制栏 (H)" aria-label="收起设置">收起</button>
     <div id="status" class="status">正在点亮星河…</div>
   </div>
   <button id="btn-toolbar-show" class="toolbar-restore hidden" type="button" title="展开设置 (H)" aria-label="展开设置">
@@ -265,5 +265,14 @@
 
 <style>#poetry-letter,#greeting{cursor:default!important}#blessing-modal{display:none!important}#credits{width:min(82vw,330px);padding:24px;color:#fff3dc;background:#151321;border:1px solid #ae9464;border-radius:18px;line-height:1.7;font:16px/1.7 system-ui}#credits::backdrop{background:#040311bb}#credits a{color:#ffd48d}#credits button{padding:10px 20px;border:0;border-radius:25px;background:#ffe1af;color:#241729;font-size:16px}</style>
 <dialog id="credits"><strong>送你一树星光</strong><p>在「照片」里选几张回忆，点「星云散开」就能看到。也可以开启手势，张掌看星云，握拳让星光重新聚成树。两手的食指相接、拇指相接，比心半秒就能看到彩蛋。</p><p>原作 <a href="https://github.com/zwxll/galaxy-christmas-tree" target="_blank" rel="noopener noreferrer">Galaxy Christmas Tree</a><br>作者 资源告急（zwxll）<br>抖音号 Vvxxx1223</p><form method="dialog"><button>回到树下</button></form></dialog>
-<script>document.getElementById('about').onclick=()=>document.getElementById('credits').showModal()</script></body>
+<script>
+const toolsBar=document.querySelector('.toolbar'),moreButton=document.getElementById('more-tools');
+function displayMore(on){
+ toolsBar.classList.toggle('extra',on);
+ moreButton.setAttribute('aria-expanded',String(on));
+ moreButton.textContent=on?'返回':'更多';
+}
+moreButton.onclick=()=>displayMore(!toolsBar.classList.contains('extra'));
+for(const id of ['btn-toolbar-show','btn-toolbar-hide','btn-replay'])document.getElementById(id).addEventListener('click',()=>displayMore(false));
+document.getElementById('about').onclick=()=>document.getElementById('credits').showModal()</script></body>
 </html>

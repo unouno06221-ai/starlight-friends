@@ -16,7 +16,7 @@
 @keyframes hoverGift{50%{transform:translateY(-9px) rotate(-2deg)}}
 @keyframes lift{15%{transform:translateY(8px) rotate(3deg)}57%{transform:translate(-30px,-144px) rotate(-24deg)}100%{transform:translate(-90px,-170px) rotate(-42deg);opacity:0}}
 #flakes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9001}
-#poetry-letter{background:linear-gradient(135deg,#090814c9,#160e19a6);border:1px solid #ffdf982e;padding:1em 1.25em;top:44%;transform:translateY(-50%);width:min(42vw,460px);max-width:none;right:4vw;box-sizing:border-box;pointer-events:none;backdrop-filter:blur(5px)}
+#poetry-letter{background:transparent;border:0;padding:1em 1.25em;top:44%;transform:translateY(-50%);width:min(42vw,460px);max-width:none;right:4vw;box-sizing:border-box;pointer-events:none;backdrop-filter:none}
 #poetry-lines,#poetry-to{font-family:"Long Cang",STKaiti,KaiTi,"Songti SC",serif;font-size:clamp(17px,min(2.1vw,3.6vh),25px);letter-spacing:.025em;line-height:1.65}
 #poetry-to{font-size:clamp(22px,3vw,32px)}
 #poetry-lines .poetry-line{min-height:1.65em}
@@ -26,3 +26,15 @@
 @media(max-height:520px){.post h2{font-size:30px;margin:1vh 0}.post p{font-size:14px}#unwrap svg{width:41vh;margin-bottom:1vh}#unwrap span{padding:8px 18px;font-size:14px}#poetry-letter{top:50%;padding:9px 15px;width:46vw}#poetry-lines,#poetry-to{font-size:16px;line-height:1.4}#poetry-to{margin-bottom:4px}#poetry-lines .poetry-line{min-height:1.4em}}
 @media(prefers-reduced-motion:reduce){#unwrap svg{animation:none}}
 #poetry-letter{left:auto;text-align:left}#poetry-lines{letter-spacing:0}#poetry-lines .poetry-line{overflow-wrap:anywhere}@media(max-aspect-ratio:1/1){#poetry-letter{padding:18px 14px}#poetry-lines{font-size:clamp(15px,4.3vw,24px)}}
+
+#poetry-to,#poetry-lines,#poetry-lines .poetry-line{ text-shadow:0 0 2px #05030b,0 1px 4px #000,0 0 7px #000,0 2px 12px #000; -webkit-text-stroke:1.5px #100c12bf; paint-order:stroke fill }
+.toolbar .divider,.toolbar #status,.toolbar:not(.extra) :is(#btn-replay,#theme-group,.quality-wrap,#btn-toolbar-landscape,#btn-full,#btn-music-next,#about),.toolbar.extra :is(#btn-mode,#btn-cam,#btn-photos,#heart,#btn-photo-fireworks){display:none!important}
+.toolbar #btn-replay{width:auto;min-width:44px;font-size:14px}
+.toolbar #more-tools{color:#ffdda4}
+.toolbar #btn-toolbar-hide{font-size:0;min-width:30px}
+.toolbar #btn-toolbar-hide:after{content:'×';font-size:20px}
+@media(max-width:520px){
+ .toolbar:not(.extra){padding:5px;gap:1px}
+ .toolbar:not(.extra) .tool-btn{padding:0 1.1vw;font-size:clamp(12px,3.55vw,15px);min-height:38px}
+ #poetry-letter{top:58%;width:96vw}
+}
