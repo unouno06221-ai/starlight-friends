@@ -1,0 +1,28 @@
+#parcel{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;color:#ffe9ba;background:radial-gradient(ellipse at 50% 53%,#286757 0,#0e4038 36%,#062d29 65%,#031b1d 100%);isolation:isolate;transition:opacity .65s .78s}
+.edge{position:absolute;inset:max(15px,env(safe-area-inset-top)) 15px max(15px,env(safe-area-inset-bottom));border:1px solid #d5b27580;outline:1px solid #d5b27544;outline-offset:-6px;border-radius:26px;pointer-events:none}
+.post{text-align:center;position:relative;font-family:Georgia,"Songti SC",serif}
+.postmark{letter-spacing:.18em;font-size:clamp(11px,1.7vh,15px);color:#f7d9a1}
+.post h2{font-family:"Long Cang",STKaiti,KaiTi,serif;font-weight:400;font-size:clamp(36px,8.3vh,82px);letter-spacing:.13em;text-indent:.13em;line-height:1.12;margin:3vh 0 1.5vh;color:#fff3d4;text-shadow:0 0 24px #ffda8566}
+.post p{margin:0;font:clamp(15px,2.35vh,21px)/1.5 "Songti SC",serif;letter-spacing:.13em}
+#unwrap{touch-action:manipulation;display:block;margin:1vh auto 0;background:none;border:none;color:inherit;padding:0;cursor:pointer}
+#unwrap svg{display:block;width:min(87vw,51vh,465px);overflow:visible;margin:0 auto 3vh;filter:drop-shadow(0 15px 30px #02181666);animation:hoverGift 3.4s ease-in-out infinite}
+#unwrap span{display:inline-block;border-radius:40px;padding:14px 32px;background:linear-gradient(130deg,#fff3d1,#f5ca83);font:600 17px/1.3 "Songti SC",serif;color:#442716;box-shadow:0 5px 30px #f6c76929;letter-spacing:.12em}
+#unwrap:disabled{opacity:1}
+#topbox,#basebox{transform-origin:200px 126px}
+#parcel.opened{opacity:0}
+.opened #topbox{animation:lift 1.12s forwards}
+.opened #basebox{transform:translateY(120px) scale(.82);opacity:0;transition:.7s .44s}
+.opened .post :is(p,h2,.postmark,span),.opened .edge{opacity:0;transition:.45s}
+@keyframes hoverGift{50%{transform:translateY(-9px) rotate(-2deg)}}
+@keyframes lift{15%{transform:translateY(8px) rotate(3deg)}57%{transform:translate(-30px,-144px) rotate(-24deg)}100%{transform:translate(-90px,-170px) rotate(-42deg);opacity:0}}
+#flakes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9001}
+#poetry-letter{background:linear-gradient(135deg,#090814c9,#160e19a6);border:1px solid #ffdf982e;padding:1em 1.25em;top:44%;transform:translateY(-50%);width:min(42vw,460px);max-width:none;right:4vw;box-sizing:border-box;pointer-events:none;backdrop-filter:blur(5px)}
+#poetry-lines,#poetry-to{font-family:"Long Cang",STKaiti,KaiTi,"Songti SC",serif;font-size:clamp(17px,min(2.1vw,3.6vh),25px);letter-spacing:.025em;line-height:1.65}
+#poetry-to{font-size:clamp(22px,3vw,32px)}
+#poetry-lines .poetry-line{min-height:1.65em}
+#poetry-lines .poetry-line:last-child{text-align:right;color:#ffda93;margin-top:.65em}
+#hint,#btn-reset,#btn-rotate{display:none!important}
+@media(max-aspect-ratio:1/1){#poetry-letter{top:54%;width:min(92vw,460px);right:50%;transform:translate(50%,-50%)}#poetry-lines{font-size:clamp(16px,4.65vw,24px)}}
+@media(max-height:520px){.post h2{font-size:30px;margin:1vh 0}.post p{font-size:14px}#unwrap svg{width:41vh;margin-bottom:1vh}#unwrap span{padding:8px 18px;font-size:14px}#poetry-letter{top:50%;padding:9px 15px;width:46vw}#poetry-lines,#poetry-to{font-size:16px;line-height:1.4}#poetry-to{margin-bottom:4px}#poetry-lines .poetry-line{min-height:1.4em}}
+@media(prefers-reduced-motion:reduce){#unwrap svg{animation:none}}
+#poetry-letter{left:auto;text-align:left}#poetry-lines{letter-spacing:0}#poetry-lines .poetry-line{overflow-wrap:anywhere}@media(max-aspect-ratio:1/1){#poetry-letter{padding:18px 14px}#poetry-lines{font-size:clamp(15px,4.3vw,24px)}}
