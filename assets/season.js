@@ -4,7 +4,20 @@ const canvas=$('winterLight'),ctx=canvas.getContext('2d'),album=$('album'),slip=
 let w,h,tree,controls,sound,lastFrame=0,opening=false,finish=0,slipTimer,starWish=0,particles=[],which=0
 const gold='#ffe2a1',warm='#fff6d9'
 const pin=(x,lo=0,hi=1)=>Math.max(lo,Math.min(hi,x))
-const notes=['今天也要记得开心呀！','好运正在偷偷向你靠近。','希望你喜欢这份小惊喜。','允许你今天多吃一块小蛋糕。','新的一年，也请多多关照。','圣诞老人临时工完成任务啦！']
+const notes=[
+  "今天也要记得开心呀！",
+  "好运正在偷偷向你靠近。",
+  "希望你喜欢这份小惊喜。",
+  "今天的快乐不用攒，想笑就笑出声。",
+  "新的一年，也请多多关照。",
+  "圣诞老人临时工完成任务啦！",
+  "明年陶喆演唱会门票一张",
+  "愿你喜欢的那首歌，刚好是安可曲。",
+  "今天的烦恼，临时工下班顺路带走。",
+  "希望明年的合照里，有我们笑场的那一张。",
+  "愿你每次说“改天见”，都能很快定下哪一天。",
+  "恭喜抽中一次光明正大发呆的机会。"
+]
 let bag=[]
 const phrases=['冬天的小惊喜','今天也要开心呀','被好运偏爱','一颗闪烁的星星','圣诞快乐呀！','只属于你的圣诞树']
 const caption=i=>phrases[i%phrases.length]
@@ -150,7 +163,7 @@ function wish(){
 function drawNote(){
  if(starWish)return
  if(!bag.length)bag=[...notes]
- note(bag.splice(Math.floor(rand()*bag.length),1)[0],2800)
+ note(bag.splice(Math.floor(rand()*bag.length),1)[0],4000)
  sound.playSfx('flip')
 }
 const jewels=[[0,9.93],[-.64,7.1],[.98,5.62],[-1.48,4.24],[1.86,2.85],[-.65,1.89]]
@@ -246,15 +259,15 @@ function makeWords(){
 }
 function endFrame(now){
  const t=(now-finish)/1000
- ctx.globalAlpha=.91*pin(t*1.8)*pin(6-t);ctx.fillStyle='#040919';ctx.fillRect(0,0,w,h)
+ ctx.globalAlpha=.91*pin(t*1.8)*pin(8.5-t);ctx.fillStyle='#040919';ctx.fillRect(0,0,w,h)
  for(const p of particles){
-  const a=reduce?0:pin(1-t*.82+p.r*.34)**2,b=reduce?0:pin((t-4.8)*.86)**2
+  const a=reduce?0:pin(1-t*.82+p.r*.34)**2,b=reduce?0:pin((t-7.3)*.86)**2
   ctx.globalAlpha=pin(t*2)*pin(6-t)*(.8+.2*Math.sin(p.r*37+t*3));ctx.fillStyle=p.c
   const r=Math.min(2.95,Math.max(1.45,w/239))
   ctx.fillRect(w/2+p.x+a*p.dx+b*(p.dx*p.r*.45-p.x),h*.409+p.y+p.dy*a+b*((p.r-.5)*h*.53-p.y),r,r)
  }
  if(t>1.5&&$('afterword').hidden)$('afterword').hidden=false
- if(t>=6)finishShow()
+ if(t>=8.5)finishShow()
 }
 function finishShow(){
  finish=0;opening=false;particles=[]
