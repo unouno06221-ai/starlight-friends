@@ -16,6 +16,9 @@ size();addEventListener('resize',size)
 function spark(x,y,r){
  g.beginPath();g.arc(x,y,r,0,tau);g.fill()
 }
+const frost=document.createElement('canvas');frost.width=frost.height=32
+const fg=frost.getContext('2d'),glow=fg.createRadialGradient(16,16,0,16,16,16)
+glow.addColorStop(0,'#fff');glow.addColorStop(1,'#fff0');fg.fillStyle=glow;fg.fillRect(0,0,32,32)
 function draw(now){
  requestAnimationFrame(draw)
  if(document.hidden||now-last<(heart||burst?15:32))return
@@ -23,11 +26,11 @@ function draw(now){
  g.clearRect(0,0,w,h)
  g.fillStyle='#fff9e5'
  for(const [i,f] of snow.entries()){
-  if(!parcel.isConnected&&i>52)break
+  if(!parcel.isConnected&&i>68)break
   if(!less)f.y=(f.y+dt*(7+f.r*11)/h)%1
   const x=f.x*w+12*Math.sin(f.z+now*.00048),y=f.y*h
   g.globalAlpha=(.42+.22*Math.sin(f.z+now*.001))*(parcel.isConnected?1:.58)
-  spark(x,y,f.r)
+  if(i%9===1&&!less){g.globalAlpha*=.52;g.drawImage(frost,x-7,y-7,14,14)}else spark(x,y,f.r)
   if(i%9===0&&parcel.isConnected){g.fillRect(x-.45,y-6,.9,12);g.fillRect(x-4,y-.45,8,.9)}
  }
  if(burst){
@@ -76,8 +79,9 @@ export function unwrap(sound){
    const box=button.querySelector('svg').getBoundingClientRect()
    origin={x:box.left+box.width/2,y:box.top+box.height*.43}
    parcel.classList.add('opened')
-   setTimeout(()=>{burst=performance.now();sound.playSfx('gather');resolve()},less?50:350)
-   setTimeout(()=>parcel.remove(),less?180:1480)
+   setTimeout(()=>{burst=performance.now();sound.playSfx('gather')},less?30:1160)
+   setTimeout(()=>{resolve()},less?50:2480)
+   setTimeout(()=>parcel.remove(),less?180:3060)
   }
  })
 }
